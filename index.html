@@ -10,17 +10,99 @@
     <link rel="icon" type="image/png" href="assets/icon/logo.png">
     
     <style>
+        :root {
+            color-scheme: light dark;
+            --paper: light-dark(#fff, #191c25);
+            --heading: light-dark(#171821, #fafaff);
+            --muted: light-dark(#5d6170, #b6bccd);
+            --line: light-dark(#d9dce5, #393f4e);
+            --link: light-dark(#253ba4, #a2c1ff);
+            --accent: light-dark(#832ac2, #d5a7ff);
+        }
+
         body {
-            background-image: linear-gradient(#e66465, #9198e5);
-            background-attachment: fixed;
+            --shift: 0;
+            --gradient: linear-gradient(
+                light-dark(hsl(calc(359 - var(--shift)) 70% 78%), hsl(calc(339 - var(--shift)) 30% 19%)),
+                light-dark(hsl(calc(236 - var(--shift)) 68% 80%), hsl(calc(236 - var(--shift)) 42% 13%))
+            );
+            background: var(--gradient) fixed;
             margin: 0;
             font-family: 'Georgia', 'Times New Roman', serif;
-            color: #333;
+            color: light-dark(#333, #e1e4ed);
             -webkit-text-size-adjust: 100%;
         }
 
-        a {
-            color: #1a0dab; 
+        .profile {
+            display: grid;
+            grid-template-areas: 'portrait name tools' 'portrait contacts contacts';
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 6px 24px;
+            margin: 12px 0 24px;
+        }
+
+        .toolbar {
+            grid-area: tools;
+            display: flex;
+            gap: 8px;
+            justify-self: end;
+        }
+
+        .toolbar button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 30px;
+            padding: 0 9px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--paper);
+            color: var(--muted);
+            font: 500 12px 'Helvetica Neue', Arial, sans-serif;
+            cursor: pointer;
+        }
+
+        .toolbar button:hover, .toolbar button:focus-visible {
+            color: var(--link);
+            background: light-dark(#eff2ff, #303b55);
+        }
+
+        #theme span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        #theme span[hidden] {
+            display: none;
+        }
+
+        .profile svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .toolbar svg, .contacts .outline {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        html[lang="en"] .bio [lang="zh-CN"], html[lang="zh-CN"] .bio [lang="en"] {
+            display: none;
+        }
+
+        html[lang="zh-CN"] .container {
+            line-height: 1.75;
+        }
+
+        a, summary {
+            color: var(--link);
             text-decoration: none;
         }
         a:hover {
@@ -30,9 +112,11 @@
         .container {
             max-width: 550pt; 
             margin: 30px auto;
-            border: 1px solid gray;
-            padding: 25px 40px;
-            background: white;
+            border: 1px solid var(--line);
+            padding: 18px 40px 25px;
+            position: relative;
+            background: var(--paper);
+            overflow-wrap: anywhere;
             box-shadow: 1px 1px 10px #22222277;
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             line-height: 1.5;
@@ -40,9 +124,13 @@
         }
 
         h1 {
+            grid-area: name;
             font-family: 'Georgia', serif;
-            margin-bottom: 5px;
+            margin: 0;
             font-size: 2.2em;
+            line-height: 1.25;
+            color: var(--heading);
+            word-break: keep-all;
         }
 
         h2 {
@@ -50,34 +138,65 @@
             font-size: 1.4em;
             margin-top: 25px;
             margin-bottom: 10px;
-            color: #000;
+            color: var(--heading);
         }
 
         hr {
             border: 0;
-            border-top: 1px solid #ccc;
+            border-top: 1px solid var(--line);
             margin: 20px 0;
         }
 
-        .nav-links {
-            font-size: 0.95em;
+        .contacts {
+            grid-area: contacts;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 15px;
+            font-size: 0.9em;
         }
-        
+
+        .contacts a {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--link);
+            white-space: nowrap;
+            text-underline-offset: 3px;
+        }
+
+        .contacts .email {
+            flex-basis: 100%;
+            color: var(--muted);
+            font-size: 1.06em;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            gap: 6px 16px;
+            padding: 12px 0;
+            border-block: 1px solid var(--line);
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+
         .nav-links a {
-            margin: 0 3px;
+            color: var(--heading);
+            text-underline-offset: 4px;
+        }
+
+        .nav-links a:hover {
+            color: var(--link);
         }
 
         .portrait {
-            float: right;
-            width: 100px;         
-            height: auto;         
-            margin-left: 25px;
-            margin-bottom: 15px;
-            margin-top: 10px;
-            border: 1px solid #ccc; 
-            padding: 4px;          
-            background: white;
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.15);
+            grid-area: portrait;
+            width: 100px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 3px;
         }
 
 
@@ -95,31 +214,29 @@
 
         .exp-title {
             font-weight: bold;
-            color: #000;
+            color: var(--heading);
             display: block;
         }
 
         .exp-role {
             font-style: italic;
-            color: #444;
         }
 
         .exp-rep {
             display: block;
-            font-size: 0.88em; 
-            color: #666;      
+            font-size: 0.88em;
+            color: var(--muted);
             margin-top: 4px;
             line-height: 1.4;
         }
 
         .exp-rep a {
-            color: #666 !important;
-            text-decoration: underline !important;
+            color: inherit;
+            text-decoration: underline;
             text-underline-offset: 2px;
         }
         .exp-rep a:hover {
-            color: #444 !important;
-            text-decoration: underline !important;
+            color: var(--heading);
         }
 
         .exp-rep-list {
@@ -133,21 +250,47 @@
         }
         
         
-        @media (max-width: 600px) {
-            .portrait {
-            float: none;
-            display: block;
-            margin: 0 auto 20px auto;
-            width: 160px;
+        @media (max-width: 790px) {
+            .profile {
+                grid-template-areas: 'portrait tools' 'portrait name' 'contacts contacts';
+                grid-template-columns: auto 1fr;
+                gap: 14px 20px;
             }
+            .contacts, .contacts .email {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
             .container {
-            padding: 15px 20px;
-            margin: 0 8px;
-            border: none;
+                padding: 15px 20px;
+                margin: 12px 8px;
+                border: none;
+            }
+            .profile {
+                grid-template-areas: 'tools' 'portrait' 'name' 'contacts';
+                grid-template-columns: 1fr;
+                justify-items: center;
+                margin: 0 0 20px;
+                row-gap: 12px;
+            }
+            .toolbar button {
+                height: 34px;
+            }
+            h1 {
+                font-size: min(7vw, 2em);
+                text-align: center;
+            }
+            .nav-links {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                text-align: center;
+                gap: 10px 4px;
+                font-size: 0.9em;
             }
             .experience-item {
-            width: 100%; 
-            margin-bottom: 25px;
+                width: 100%;
+                margin-bottom: 25px;
             }
         }
 
@@ -163,7 +306,7 @@
 
         .me {
             font-weight: 500; /*  normal, lighter, bolder, 100-900 */
-            color: #832ac2;
+            color: var(--accent);
             text-decoration: underline;
             font-style: italic;
         }
@@ -171,7 +314,7 @@
         .series-label {
             font-style: italic;
             font-weight: bold;
-            color: #832ac2;
+            color: var(--accent);
         }
 
         .series-label a {
@@ -180,8 +323,25 @@
         
         .date-badge {
             font-weight: bold;
-            color: #555;
+            color: var(--muted);
             font-size: 0.9em;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        details > div {
+            margin-bottom: 25px;
+            border-left: 3px solid var(--line);
+            padding-left: 15px;
+        }
+
+        details h3 {
+            font-size: 1.1em;
+            margin-top: 0;
         }
 
         .links-list li {
@@ -195,53 +355,127 @@
 <body>
 
     <div class="container">
-        <img class="portrait" src="assets/img/my2.png" alt="Zecheng Tang" />
-        <h1>Zecheng Tang (汤泽成)</h1>
-        
-        <hr />
-        
-        <div class="nav-links">
-            Email: <a href="mailto:zecheng.tang@foxmail.com">zecheng.tang@foxmail.com</a><br/>
-            GitHub & Project: <a href="https://github.com/ZetangForward" target="_blank">https://github.com/ZetangForward</a> | <a href="https://github.com/LCM-Lab/" target="_blank">https://github.com/LCM-Lab</a>
+        <header class="profile">
+            <img class="portrait" src="assets/img/my2.png" alt="Zecheng Tang" />
+            <h1>Zecheng Tang (汤泽成)</h1>
+            <div class="toolbar">
+                <button type="button" id="theme" title="Switch theme: System, Light, Dark">
+                    <span data-mode="system">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3M8 21h8"/></svg>System
+                    </span>
+                    <span data-mode="light" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light
+                    </span>
+                    <span data-mode="dark" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></svg>Dark
+                    </span>
+                </button>
+                <button id="language" type="button" lang="zh-CN">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0C10 11 6 15 2 17m2-9c1 3 4 6 7 7m1 6 5-12 5 12m-8-4h6"/></svg>
+                    <span>中文</span>
+                </button>
+            </div>
+        <script>
+            (() => {
+                const button = document.getElementById('theme');
+                const modes = [...button.querySelectorAll('[data-mode]')];
+                const storageKey = 'homepage-appearance';
 
-        </div>
-        
-        <hr />
-        
-        <div class="nav-links">
-            <a href="#bio">Biography</a> |
-            <a href="#experience">Experience</a> |
-            <a href="#publications">Publication</a> |
-            <a href="#awards">Honor</a> |
-            <a href="#talk">Talk</a> |
-            <a href="#service">Service</a> |
-            <a href="https://scholar.google.com/citations?user=HUDkBMUAAAAJ" target="_blank">Google Scholar</a> |
-            <a href="https://www.alphaxiv.org/@zecheng-tang" target="_blank">AlphaXiv</a> |
-            <a href="assets/personal_cv.pdf" target="_blank">CV (PDF)</a> 
-        </div>
+                function applyTheme(mode) {
+                    for (const option of modes) option.hidden = option !== mode;
+                    button.value = mode.dataset.mode;
+                    document.documentElement.style.colorScheme = button.value === 'system' ? '' : button.value;
+                }
 
-        <hr />
+                try {
+                    const preferred = localStorage.getItem(storageKey);
+                    applyTheme(modes.find(mode => mode.dataset.mode === preferred) || modes[0]);
+                } catch (error) {
+                    if (error.name !== 'SecurityError') throw error;
+                }
+                button.addEventListener('click', () => {
+                    const current = modes.findIndex(mode => !mode.hidden);
+                    applyTheme(modes[(current + 1) % modes.length]);
+                    try {
+                        localStorage.setItem(storageKey, button.value);
+                    } catch (error) {
+                        if (!['SecurityError', 'QuotaExceededError'].includes(error.name)) throw error;
+                    }
+                });
+            })();
+        </script>
+            <div class="contacts" role="group" aria-label="Contact and profiles">
+                <a class="email" href="mailto:zecheng.tang@foxmail.com">
+                    <svg class="outline" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>zecheng.tang@foxmail.com
+                </a>
+                <a href="https://github.com/ZetangForward" target="_blank">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.14c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.57-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.79 1.07.79 2.15v3.16c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub
+                </a>
+                <a href="https://github.com/LCM-Lab/" target="_blank">
+                    <svg class="outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-6 0v7L4 19a1.5 1.5 0 0 0 1.4 2h13.2a1.5 1.5 0 0 0 1.4-2l-6-9V3M7 15h10"/></svg>LCM-Lab
+                </a>
+                <a href="https://x.com/clown_ck2000" target="_blank">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.5 8.6L23 22h-6.6l-5.2-6.9L5.1 22H2l7.8-8.9L1.6 2h6.8l4.7 6.3L18.9 2Zm-1.3 18h1.8L7.4 3.9h-2L17.6 20Z"/></svg>X
+                </a>
+                <a href="https://www.zhihu.com/people/zctang2000" target="_blank">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 1.5 6 2l-.8 2H12v2H8.5v4H13v2H8.3l-.2 1.4 4.7 5.8-1.7 1.3-3.7-4.8Q6 20 2 22.5L.6 21Q5 18 6.2 12H1v-2h5.5V6H4.2L2.5 8.5.8 7.4Q3 4.7 4 1.5ZM14 4h9v16h-4l-3 2.3V20h-2zm2 2v12h5V6Z"/></svg>Zhihu
+                </a>
+                <a href="https://scholar.google.com/citations?user=HUDkBMUAAAAJ" target="_blank">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 10 12 0l12 10-4.4 3.6a8 8 0 0 0-15.2 0Z"/><circle cx="12" cy="16.5" r="6.5"/></svg>Google Scholar
+                </a>
+                <a href="https://www.alphaxiv.org/@zecheng-tang" target="_blank">
+                    <svg class="outline" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" d="M21 5c-3 7-6 14-12 14-8 0-7-14 0-14s7 14 12 14"/></svg>AlphaXiv
+                </a>
+                <a href="assets/personal_cv.pdf" target="_blank">
+                    <svg class="outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM13 2v7h7M8 13h8m-8 4h6"/></svg>CV (PDF)
+                </a>
+            </div>
+        </header>
+
+        <nav class="nav-links" aria-label="Page sections">
+            <a href="#bio">Biography</a>
+            <a href="#experience">Experience</a>
+            <a href="#publications">Publication</a>
+            <a href="#awards">Honor</a>
+            <a href="#talk">Talk</a>
+            <a href="#service">Service</a>
+        </nav>
 
         <h2 id="bio">Brief Bio</h2>
 
-        <p>
-            I am currently a researcher at <a href="https://www.moonshot.cn/">Moonshot AI</a>, and concurrently a final-year PhD candidate at Soochow University (<em>exp. grad. Jul 2027</em>), supervised by <a href="https://lijuntaopku.github.io/" target="_blank">Prof. Juntao Li</a> and <a href="https://zhangminsuda.github.io/Pesonel-Information/" target="_blank">Prof. Min Zhang</a>.
-            My research focuses on <strong>machine learning</strong> and <strong>long-sequence modeling (with Algorithm-Architecture co-design)</strong>.
-            My contributions include but not limited to: <strong>(1) Foundation Model: </strong><span class="series-label">Kimi-series:</span> ( <a href="https://arxiv.org/pdf/2607.24653" target="_blank">Kimi-K3</a> / <a href="https://www.kimi.com/blog/kimi-k3-1-pro" target="_blank">Kimi-K3.1</a> ),
-            <span class="series-label">Qwen-Image-series:</span>
-            (<a href="https://github.com/QwenLM/Qwen-Image" target="_blank"> Qwen-Image</a> / <a href="https://arxiv.org/abs/2605.10730" target="_blank">Qwen-Image-2.0</a> / <a href="https://arxiv.org/abs/2606.27608" target="_blank">Qwen-Image-2.0-RL</a> ) and  <span class="series-label">OpenBA-series:</span> ( <a href="https://github.com/OpenNLG/OpenBA" target="_blank">OpenBA-V1</a> / <a href="https://github.com/OpenNLG/OpenBA-v2" target="_blank">OpenBA-V2</a> ); <strong>(2) AIGC:</strong> 
-            <span class="series-label"><a href="https://github.com/chenfei-wu/TaskMatrix" target="_blank">Visual ChatGPT</a></span>, 
-            <span class="series-label">NUWA-series: </span>( <a href="https://github.com/ProjectNUWA/LayoutNUWA" target="_blank">LayoutNUWA</a> / <a href="https://github.com/ProjectNUWA/StrokeNUWA" target="_blank">StrokeNUWA</a> ).
-        </p>
+        <div class="bio">
+            <p lang="en">
+                I am a Member of Technical Staff at <a href="https://www.moonshot.cn/">Moonshot AI</a>, where I work on the Kimi series of models.
+                I am also a final-year PhD candidate at Soochow University (expected graduation: July 2027), advised by <a href="https://lijuntaopku.github.io/" target="_blank">Prof. Juntao Li</a> and <a href="https://scst.suda.edu.cn/12/02/c30767a528898/page.htm" target="_blank">Prof. Min Zhang</a>.
+            </p>
+            <p lang="zh-CN">
+                我是<a href="https://www.moonshot.cn/">月之暗面（Moonshot AI）</a>的研究员，参与 Kimi 系列模型的研发。目前我也在苏州大学攻读博士学位，师从 <a href="https://lijuntaopku.github.io/" target="_blank">Juntao Li</a> 和 <a href="https://scst.suda.edu.cn/12/02/c30767a528898/page.htm" target="_blank">Min Zhang</a>，预计于 2027 年 7 月毕业。
+            </p>
+            <p>
+                <span lang="en">My research focuses on <strong>machine learning</strong> and <strong>long-sequence modeling</strong>, particularly the co-design of algorithms and model architectures. My contributions include:</span>
+                <span lang="zh-CN">我的研究方向是<strong>机器学习</strong>与<strong>长序列建模</strong>，尤其关注算法与模型架构的协同设计。我参与的项目包括：</span>
+            </p>
+            <ul>
+                <li><strong>Foundation models:</strong>
+                    <span class="series-label">Kimi series</span> (<a href="https://arxiv.org/pdf/2607.24653" target="_blank">Kimi K3</a> / <a href="https://www.kimi.com/blog/kimi-k3-1-pro" target="_blank">Kimi K3.1 Pro</a> / <a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank">Kimi K3.2 Flash</a>),
+                    <span class="series-label">OpenBA series</span> (<a href="https://github.com/OpenNLG/OpenBA" target="_blank">V1</a> / <a href="https://github.com/OpenNLG/OpenBA-v2" target="_blank">V2</a>)
+                </li>
+                <li><strong>Generative AI:</strong>
+                    <span class="series-label">Qwen-Image series</span> (<a href="https://github.com/QwenLM/Qwen-Image" target="_blank">Qwen-Image</a> / <a href="https://arxiv.org/abs/2605.10730" target="_blank">2.0</a> / <a href="https://arxiv.org/abs/2606.27608" target="_blank">2.0-RL</a>),
+                    <span class="series-label"><a href="https://github.com/chenfei-wu/TaskMatrix" target="_blank">Visual ChatGPT</a></span>,
+                    <span class="series-label">NUWA series</span> (<a href="https://github.com/ProjectNUWA/LayoutNUWA" target="_blank">LayoutNUWA</a> / <a href="https://github.com/ProjectNUWA/StrokeNUWA" target="_blank">StrokeNUWA</a>)
+                </li>
+            </ul>
+        </div>
         <!-- <p>
             I have been also conducting research on algorithm optimization (model architecture, post-training) and infrastructure building (evaluation, training platforms) for <strong>scalable Long Sequence Modeling and Aligning</strong> at <a href="https://github.com/LCM-Lab/" target="_blank">LCM-Lab</a>, with <a href="https://github.com/LCM-Lab/" target="_blank">10 publications</a> in this field.
             See my <a href="https://github.com/LCM-Lab" target="_blank">project homepage</a> for a complete list.
         </p> -->
 
-        <p>
-            Before that, I obtained my Bachelor's degree in Software Engineering from Soochow University (ranked 1st / 380).
-            My formal name is Zecheng Tang (汤泽成), and you may call me <em>Zecheng (/zə'tʃɛŋ/)</em>, or simply <em>Tang</em>.
-        </p>
+        <div class="bio">
+            <p lang="en">I earned my bachelor's degree in Software Engineering from Soochow University, graduating first in a class of 380. You can call me <em>Zecheng (/zə'tʃɛŋ/)</em> or simply <em>Tang</em>.</p>
+            <p lang="zh-CN">我本科以专业第一名（1/380）的成绩毕业于苏州大学软件工程专业。</p>
+        </div>
 
         <hr />
 
@@ -251,12 +485,13 @@
             <div class="experience-item">
                 <span class="date-badge">2026.04 - Present</span><br/>
                 <span class="exp-title"><a href="https://www.moonshot.cn/" target="_blank">Moonshot AI</a></span>
-                <div class="exp-role">Full-time Researcher</div>
+                <div class="exp-role">Member of Technical Staff (full-time)</div>
                 <span class="exp-rep">
                     Rep. Work:
                     <ul class="exp-rep-list">
                         <li><strong><a href="https://arxiv.org/pdf/2607.24653" target="_blank">Kimi K3</a></strong> (contributor; tech report)</li>
-                        <li><strong><a href="https://www.kimi.com/blog/kimi-k3-1-pro" target="_blank">Kimi K3.1</a></strong> (contributor; tech blog)</li>
+                        <li><strong><a href="https://www.kimi.com/blog/kimi-k3-1-pro" target="_blank">Kimi K3.1 Pro</a></strong> Contributor (technical blog; no public contributor list)</li>
+                        <li><strong><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank">Kimi K3.2 Flash</a></strong> (contributor; tech blog)</li>
                     </ul>
                     (Foundation Model)
                 </span>
@@ -274,7 +509,7 @@
                         <li><strong><a href="https://arxiv.org/abs/2605.10730" target="_blank">Qwen-Image-2.0</a></strong> (core contributor; tech report)</li>
                         <li><strong><a href="https://arxiv.org/abs/2606.27608" target="_blank">Qwen-Image-2.0-RL</a></strong> (core contributor; tech report)</li>
                     </ul>
-                    (Foundation Model & AI-Infra & Post-training)
+                    (Generative AI & AI-Infra & Post-training)
                 </span>
             </div>
 
@@ -313,7 +548,7 @@
                     <ul class="exp-rep-list">
                         <li><strong><a href="https://github.com/chenfei-wu/TaskMatrix" target="_blank">Visual ChatGPT</a></strong> (contributor; tech report)</li>
                         <li><strong><a href="https://github.com/ProjectNUWA/LayoutNUWA" target="_blank">LayoutNUWA</a></strong> (ICLR2024)</li>
-                        <li><strong><a href="https://github.com/ProjectNUWA/StrokeNUWA" target="_blank">StrokeNUWA</a></strong> (ICML2025)</li>
+                        <li><strong><a href="https://github.com/ProjectNUWA/StrokeNUWA" target="_blank">StrokeNUWA</a></strong> (ICML 2024)</li>
                     </ul>
                     (Symbolic Representation in Multimodal LLMs)
                 </span>
@@ -326,12 +561,12 @@
             * indicates equal contribution; Full list: <a href="https://scholar.google.com/citations?user=HUDkBMUAAAAJ&hl=zh-CN" target="_blank">Google Scholar</a> / <a href="https://www.alphaxiv.org/@zecheng-tang" target="_blank">alphaXiv</a>; Rank system: <a href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank">CCF (China Computer Federation)</a> 
         </p>
         <details open>
-            <summary style="cursor: pointer; color: #1a0dab; font-weight: bold; margin-bottom: 10px;">
+            <summary>
             [Click to hide / view selected paper list]
             </summary>
         
-            <div style="margin-bottom: 25px; border-left: 3px solid #eee; padding-left: 15px;">
-            <h3 style="font-size: 1.1em; color: #444; margin-top: 0;"> Long Sequence Modeling (Optimization)</h3>
+            <div>
+            <h3> Long Sequence Modeling (Optimization)</h3>
             <ul style="list-style-type: circle;">
                 <li>
                     <strong>MMLongCite: A Benchmark for Evaluating Fidelity of Long-Context Vision-Language Models</strong><br/>
@@ -397,8 +632,8 @@
             </ul>
             </div>
 
-            <div style="margin-bottom: 25px; border-left: 3px solid #eee; padding-left: 15px;">
-            <h3 style="font-size: 1.1em; color: #444; margin-top: 0;"> Generative Model (AIGC) </h3>
+            <div>
+            <h3> Generative Model (AIGC) </h3>
             <ul style="list-style-type: circle;">
                 <li>
                 <strong>Qwen-Image-Layered: Towards Inherent Editability via Layer Decomposition</strong><br/>
@@ -424,14 +659,14 @@
             </ul>
             </div>
 
-            <div style="margin-bottom: 25px; border-left: 3px solid #eee; padding-left: 15px;">
-            <h3 style="font-size: 1.1em; color: #444; margin-top: 0;"> Foundation Model</h3>
+            <div>
+            <h3> Foundation Model</h3>
             <ul style="list-style-type: circle;">
                 <li>
                 <strong>OpenBA: An Open-sourced 15B Bilingual Asymmetric seq2seq Model</strong><br/>
                 Juntao Li*, <span class="me">Zecheng Tang*</span>, Yuyang Ding*, Pinzheng Wang*, Min Zhang, et al.<br/>
                 <em>SCIS 2025, CCF A</em>.<br/>
-                <a href="http://scis.scichina.com/en/2025/192103.pdf" target="_blank">[Paper]</a> <a href="https://github.com/OpenNLG/OpenBA" target="_blank">[Code]</a>
+                <a href="https://link.springer.com/article/10.1007/s11432-023-4128-3" target="_blank">[Paper]</a> <a href="https://github.com/OpenNLG/OpenBA" target="_blank">[Code]</a>
                 <a href="https://x.com/_akhaliq/status/1704313528880881976" target="_blank">[Media]</a>
                 </li>
 
@@ -460,16 +695,21 @@
             * indicates equal contribution; Full list: <a href="https://scholar.google.com/citations?user=HUDkBMUAAAAJ&hl=zh-CN" target="_blank">Google Scholar</a> / <a href="https://www.alphaxiv.org/@zecheng-tang" target="_blank">alphaXiv</a>.
         </p>  
         <details open>
-            <summary style="cursor: pointer; color: #1a0dab; font-weight: bold; margin-bottom: 10px;">
+            <summary>
                 [Click to hide / view selected paper list]
             </summary>
 
-            <div style="margin-bottom: 25px; border-left: 3px solid #eee; padding-left: 15px;">
-                <h3 style="font-size: 1.1em; color: #444; margin-top: 0;"> Technical Report</h3>
+            <div>
+                <h3>Technical Reports &amp; Blogs</h3>
                 <ul style="list-style-type: circle;">
                     <li>
+                        <strong>Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work</strong><br/>
+                        <span class="me">Contributor*</span><br>
+                        [Dec 2026] <a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank">[Blog]</a>
+                    </li>
+                    <li>
                         <strong>Kimi K3.1 Pro: Advancing Open Intelligence</strong><br/>
-                        <span class="me">Contributor*</span><br> 
+                        <span class="me">Contributor (technical blog; no public contributor list)</span><br>
                         [Nov 2026] <a href="https://www.kimi.com/blog/kimi-k3-1-pro" target="_blank">[Blog]</a> <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro" target="_blank">[Model]</a>
                     </li>
                     <li>
@@ -505,8 +745,8 @@
                 </ul>   
             </div>
 
-            <div style="margin-bottom: 25px; border-left: 3px solid #eee; padding-left: 15px;">
-                <h3 style="font-size: 1.1em; color: #444; margin-top: 0;"> Long Sequence Modeling (Optimization)</h3>
+            <div>
+                <h3> Long Sequence Modeling (Optimization)</h3>
                 <ul style="list-style-type: circle;">
                 
                 <li>
@@ -518,7 +758,7 @@
                 <li>
                     <strong>LOOM-Scope: LOng-cOntext Model evaluation framework</strong><br/>
                     <span class="me">Zecheng Tang</span>, Haitian Wang, Quantong Qiu, Baibei Ji, Ruoxi Sun, Keyan Zhou, Juntao Li, Min Zhang<br> 
-                    [Jul 2025] <a href="https://arxiv.org/abs/2507.04723" target="_blank">[Arxiv]</a> <a href="https://mp.weixin.qq.com/s/CY_aDcE5RpXnQaFiG9YhyQ" target="_blank">[Code] </a> <a href="https://github.com/LCM-Lab/LOOM-Eval" target="_blank">[Media]</a>
+                    [Jul 2025] <a href="https://arxiv.org/abs/2507.04723" target="_blank">[Arxiv]</a> <a href="https://github.com/LCM-Lab/LOOM-Eval" target="_blank">[Code] </a> <a href="https://mp.weixin.qq.com/s/CY_aDcE5RpXnQaFiG9YhyQ" target="_blank">[Media]</a>
                 </li>
                 </ul>
             </div>
@@ -554,17 +794,18 @@
         <ul>
             <li><strong>Natural Language Processing</strong>: {ACL, EMNLP, ARR} (2022 - 2026), NLPCC (2023)</li>
             <li><strong>Machine Learning</strong>: {ICML, NeurIPS, ICLR} (2024 - 2026)</li>
-            <li><strong>Computer Vision</strong>: CVPR (2025, 2026), ICCV (2026)</li>
+            <li><strong>Computer Vision</strong>: CVPR (2025, 2026), ICCV (2025)</li>
             <li><strong>Artificial Intelligence</strong>: AAAI (2022, 2024)</li>
         
         </ul>
 
         <hr />
         <div style="text-align: center;">
-            <div style="margin-top: 6px; font-size: 0.9em; color: #888;">
+            <div style="margin-top: 6px; font-size: 0.9em; color: var(--muted);">
                 Homepage last updated: 2026-12 | CV last updated: 2026-12 
             </div>
             <br/>
+            <script src="js/language.js"></script>
             <div style="width: 33%; min-width: 180px; margin: 0 auto;">
                 <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=ffffff&w=a&t=n&d=k2XxV45B0e7s7QPu2RsUqdk3UoEDeQxB1JhZDglwh5Y&co=2d78ad&cmo=3acc3a&cmn=ff5353&ct=ffffff"></script>
             </div>
@@ -574,13 +815,8 @@
 
     <script>
         window.addEventListener('scroll', () => {
-            const scrollTop = window.scrollY; 
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrollPercent = scrollTop / docHeight; 
-            const hueShift = scrollPercent * 90; 
-            const startHue = 359 - hueShift; 
-            const endHue = 236 - hueShift;
-            document.body.style.backgroundImage = `linear-gradient(hsl(${startHue}, 70%, 75%), hsl(${endHue}, 68%, 80%))`;
+            const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+            document.body.style.setProperty('--shift', 90 * window.scrollY / scrollRange);
         });
     </script>
 

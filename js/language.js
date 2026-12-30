@@ -26,7 +26,7 @@
         'Work Experience': '工作与科研经历',
         '2026.04 - Present': '2026.04 至今',
         'Moonshot AI': '月之暗面（Moonshot AI）',
-        'Member of Technical Staff (full-time)': '研究员（全职）',
+        'Member of Technical Staff': '研究员',
         'Rep. Work:': '代表作：',
         '(contributor; tech report)': '（贡献者，技术报告）',
         '(contributor; tech blog)': '（贡献者，技术博客）',
